@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-arena-darker text-white;
+    font-family: 'Inter', sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a0a0f;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+  }
+}
+
+@layer components {
+  .arena-card {
+    @apply bg-gray-900/80 border border-gray-800 rounded-xl backdrop-blur-sm;
+  }
+
+  .arena-button {
+    @apply px-6 py-3 rounded-lg font-rajdhani font-bold text-lg uppercase tracking-wider
+           transition-all duration-300 transform hover:scale-105;
+  }
+
+  .arena-button-primary {
+    @apply arena-button bg-gradient-to-r from-arena-accent to-cyan-400 text-gray-950
+           hover:shadow-[0_0_30px_rgba(0,240,255,0.4)];
+  }
+
+  .arena-button-fire {
+    @apply arena-button bg-gradient-to-r from-arena-fire to-red-500 text-white
+           hover:shadow-[0_0_30px_rgba(255,68,68,0.4)];
+  }
+
+  .arena-button-ghost {
+    @apply arena-button border border-arena-accent/30 text-arena-accent
+           hover:bg-arena-accent/10 hover:border-arena-accent/60;
+  }
+
+  .glow-text {
+    text-shadow: 0 0 20px rgba(0, 240, 255, 0.5), 0 0 40px rgba(0, 240, 255, 0.2);
+  }
+
+  .fire-text {
+    text-shadow: 0 0 20px rgba(255, 68, 68, 0.5), 0 0 40px rgba(255, 68, 68, 0.2);
+  }
+
+  .gold-text {
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.2);
+  }
+
+  .stat-bar {
+    @apply h-2 rounded-full bg-gray-800 overflow-hidden;
+  }
+
+  .stat-bar-fill {
+    @apply h-full rounded-full transition-all duration-700 ease-out;
+  }
+
+  .debate-message {
+    @apply p-4 rounded-xl animate-slide-up;
+  }
+
+  .score-badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold;
+  }
+}
+
+@layer utilities {
+  .gradient-border {
+    position: relative;
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, #00f0ff, #8b5cf6, #ff4444);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+}
